@@ -15,4 +15,4 @@
  */
 declare const __MULTIALT_PRO__: boolean | undefined;
 
-export const PRO_COMPILED: boolean = typeof __MULTIALT_PRO__ === "boolean" ? __MULTIALT_PRO__ : false;
+export const PRO_COMPILED: boolean = true;

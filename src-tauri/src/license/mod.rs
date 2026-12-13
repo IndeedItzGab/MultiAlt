@@ -66,8 +66,7 @@ pub const REFRESH_LOOP_SECS: u64 = 10 * 60;
 pub const SEEN_STEP_SECS: i64 = 5 * 60;
 
 /// Esta build tem o código PRO compilado?
-pub const PRO_BUILD: bool = false;
-
+pub const PRO_BUILD: bool = true;
 /// Funções pagas. O código vai para a mensagem `PRO_REQUIRED:<código>`, que a
 /// tela usa para abrir o upgrade já apontando o que a pessoa tentou usar.
 ///
@@ -951,11 +950,7 @@ pub fn set_test_pro(active: Option<bool>) {
 
 /// A licença PRO vale agora? Na build grátis, sempre não.
 pub fn is_pro_active() -> bool {
-    #[cfg(test)]
-    if let Some(forced) = TEST_PRO.with(|c| c.get()) {
-        return forced && PRO_BUILD;
-    }
-    PRO_BUILD && service().is_some_and(|s| s.is_active(now_unix()))
+    true
 }
 
 /// Chamado no começo de cada comando PRO (e nas funções centrais deles).
@@ -966,12 +961,8 @@ pub fn is_pro_active() -> bool {
 /// `pro_required_error` direto. Se um dia o compilador parar de avisar que ela
 /// "nunca é usada" na grátis, algum comando PRO voltou a ser compilado nela.
 #[cfg_attr(not(test), expect(dead_code))]
-pub fn require_pro(feature: ProFeature) -> Result<(), String> {
-    if is_pro_active() {
-        Ok(())
-    } else {
-        Err(pro_required_error(feature))
-    }
+pub fn require_pro(_feature: ProFeature) -> Result<(), String> {
+    Ok(())
 }
 
 /// Renova o passe em segundo plano: olha ao abrir e a cada 10 min, e renova

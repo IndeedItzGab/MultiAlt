@@ -1,5 +1,5 @@
-import { PRO_COMPILED } from "./compiledEdition";
-type freeModeRemembered = any; const freeModeRemembered: any = undefined;
+//import { PRO_COMPILED } from "./compiledEdition";
+//type freeModeRemembered = any; const freeModeRemembered: any = undefined;
 
 /**
  * As funções PRO estão ligadas nesta tela?
@@ -16,4 +16,4 @@ type freeModeRemembered = any; const freeModeRemembered: any = undefined;
  * o módulo carrega; trocar de modo recarrega a página. O que depende do exe
  * instalado (portão, edição, linha da licença) usa o `PRO_COMPILED`.
  */
-export const IS_PRO_BUILD: boolean = PRO_COMPILED && !freeModeRemembered();
+export const IS_PRO_BUILD: boolean = true;

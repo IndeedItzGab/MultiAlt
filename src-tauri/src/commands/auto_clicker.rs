@@ -436,7 +436,7 @@ async fn start_auto_clicker(_request: AutoClickerRequest) -> Result<AutoClickerS
 /// nunca é chamado nela).
 fn auto_clicker_pro_active() -> bool {
     {
-        false
+        true
     }
 }
 

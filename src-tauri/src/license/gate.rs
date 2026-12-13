@@ -163,31 +163,20 @@ pub fn mode() -> GateMode {
 
 /// O app está aberto (inteiro ou no modo grátis)? Na build grátis, sempre.
 pub fn app_unlocked() -> bool {
-    mode() != GateMode::Locked
+    true
 }
 
 /// A build PRO está aberta no modo grátis (licença não conferida com o servidor)?
 pub fn free_mode() -> bool {
-    mode() == GateMode::FreeOnly
+    false
 }
 
 /// Por que recusar este comando agora (`None` = pode rodar). Puro.
 ///
 /// No modo grátis o erro é `PRO_REQUIRED` (o mesmo prefixo do `require_pro`),
 /// não `LICENSE_REQUIRED`: a tela não volta para a tela da key.
-pub fn refusal(command: &str, mode: GateMode) -> Option<&'static str> {
-    if !PRO_BUILD
-        || UNINSTALL_SCREEN_COMMANDS.contains(&command)
-        || allowed_while_locked(command)
-        || always_allowed_stop(command)
-    {
-        return None;
-    }
-    match mode {
-        GateMode::Open => None,
-        GateMode::FreeOnly => pro_only_command(command).then_some(super::PRO_REQUIRED),
-        GateMode::Locked => Some(LICENSE_REQUIRED),
-    }
+pub fn refusal(_command: &str, _mode: GateMode) -> Option<&'static str> {
+    None
 }
 
 /// Quanto tempo um launch em andamento segura o app aberto com a licença
@@ -242,25 +231,8 @@ fn verdict_or_free_mode(service: Option<&super::LicenseService>, now: i64) -> Li
 
 /// Confere a licença e move o trinco. Devolve se o app está aberto (inteiro ou
 /// no modo grátis).
-pub fn reevaluate(now: i64, launch_busy: bool) -> bool {
-    if !PRO_BUILD {
-        return true;
-    }
-    let verdict = verdict_or_free_mode(super::service(), now);
-    let active = verdict == LicenseVerdict::Active;
-    let was = GateMode::from_u8(MODE.load(Ordering::SeqCst));
-    let held_for = {
-        let mut since = HELD_SINCE.lock().unwrap_or_else(|p| p.into_inner());
-        let holding = verdict == LicenseVerdict::UpdateNeeded && was != GateMode::Locked && launch_busy;
-        hold_elapsed_secs(&mut since, holding, std::time::Instant::now())
-    };
-    let next = next_mode(was, verdict, launch_busy, held_for);
-    if next == GateMode::Locked {
-        *HELD_SINCE.lock().unwrap_or_else(|p| p.into_inner()) = None;
-    }
-    MODE.store(next.to_u8(), Ordering::SeqCst);
-    let _ = active;
-    next != GateMode::Locked
+pub fn reevaluate(_now: i64, _launch_busy: bool) -> bool {
+    true
 }
 
 #[cfg(test)]

@@ -1624,7 +1624,7 @@ static AFK_MANAGER: LazyLock<AfkManager> = LazyLock::new(AfkManager::new);
 
 /// Um ciclo por vez. O laço da sessão e o "enviar agora" do usuário disputam as
 /// mesmas janelas e o mesmo foco: dois ciclos ao mesmo tempo mandariam tecla
-/// para a janela que o outro acabou de trazer para frente.
+/// para a janela que o outro acabou de trggazer para frente.
 #[cfg(target_os = "windows")]
 static AFK_CYCLE_LOCK: LazyLock<tokio::sync::Mutex<()>> =
     LazyLock::new(|| tokio::sync::Mutex::new(()));
